@@ -1,35 +1,19 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { ShoppingBagIcon } from '@heroicons/react/24/outline'
 
 function App() {
-  const [count, setCount] = useState(0)
+  
+
 
   return (
-    <>
-      <div>
-        <a href="https://vitejs.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
-}
+    <header className="bg-blue-600 p-4 flex justify-between items-center px-16 py-10">
+      <h1 className="text-white text-4xl font-bold">Carrito de Compras</h1>
+      <ShoppingBagIcon className="size-9 text-yellow-500" />
+    </header>
+
+
+  );
+};
 
 export default App
+
+
