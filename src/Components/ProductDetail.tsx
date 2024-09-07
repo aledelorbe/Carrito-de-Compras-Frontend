@@ -1,4 +1,10 @@
-export default function ProductDetail() {
+import type { ProductoType } from "../Types";
+
+type ProductDetailProps = {
+    producto: ProductoType
+}
+// TODO: Estaria chido unas transiciones para agrandar la imagen un poco, pero...
+export default function ProductDetail({producto}: ProductDetailProps) {
   return (
     <>
         <div className="bg-zinc-100 text-white p-4 text-center shadow-lg rounded-lg">
@@ -6,22 +12,21 @@ export default function ProductDetail() {
             <div className="flex ">
                 <div>
                     <img
-                        src="https://http2.mlstatic.com/D_NQ_NP_804148-MLM42305590814_062020-O.jpg"
-                        alt="Imagen de ejemplo"
+                        src={producto.imagen}
+                        alt={producto.nombre}
                         className="w-full h-full object-cover"
                     />
                 </div>
 
                 <div>
                     <h3 className="font-bold text-center text-3xl text-zinc-800">
-                        Assassin's Creed
+                        {producto.nombre}
                     </h3>
                     <p className="text-left px-6 pt-3 text-zinc-600">
-                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus
-                        lacinia odio vitae vestibulum vestibulum. Cras vehicula erat.
+                        {producto.descripcion}
                     </p>
                     <h4 className="text-left font-bold text-2xl px-6 pt-3 text-yellow-500">
-                        $700
+                        ${producto.precio}
                     </h4>
                 </div>
             </div>

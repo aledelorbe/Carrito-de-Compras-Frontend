@@ -15,11 +15,12 @@ function App() {
 
     return (
         <>
-            <Header />
+            <Header productos={productos} />
 
             <div className="grid grid-cols-3 gap-6 px-10 py-8">
-
-                <ProductDetail />
+                {productos.map(producto => (
+                    <ProductDetail key={producto.id} producto={producto}/>
+                ))}
             </div>
 
             <footer className="pt-6 bg-violet-900 pb-4">
