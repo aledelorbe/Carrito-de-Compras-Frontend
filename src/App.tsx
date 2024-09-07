@@ -1,25 +1,32 @@
 import { useEffect, useState } from "react";
 import Header from "./Components/Header";
 import ProductDetail from "./Components/ProductDetail";
-import { ProductoType } from "./Types";
+import { CarritoType, ProductoType } from "./Types";
 import { data } from "./Db/data";
 
 function App() {
     const currentYear = new Date().getFullYear();
     const [productos, setProductos] = useState<ProductoType[]>([]);
+    const [carrito, setCarrito] = useState<CarritoType[]>([]);
 
     useEffect(() => {
         setProductos(data);
         console.log(data);
     }, []);
 
+    const agregarProducto = (producto: ProductoType) => {
+        console.log(producto)
+    
+        setCarrito(prevCart => [...prevCart, {producto, cantidad: 0}])
+    }
+
     return (
         <>
-            <Header productos={productos} />
+            <Header />
 
             <div className="grid grid-cols-3 gap-6 px-10 py-8">
                 {productos.map(producto => (
-                    <ProductDetail key={producto.id} producto={producto}/>
+                    <ProductDetail key={producto.id} producto={producto} agregarProducto={agregarProducto}/>
                 ))}
             </div>
 

@@ -7,3 +7,8 @@ export type ProductoType = {
     precio: number;
     imagen: string;
  }
+
+export type CarritoType = {
+    producto: ProductoType;
+    cantidad: number
+}
