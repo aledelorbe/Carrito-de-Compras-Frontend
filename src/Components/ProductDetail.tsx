@@ -14,7 +14,11 @@ export default function ProductDetail({producto, agregarProducto}: ProductDetail
             <div className="bg-zinc-100 text-white p-4 text-center shadow-lg rounded-lg">
                 <div className="flex ">
                     <div>
-                        <img src={producto.imagen} alt={producto.nombre} />
+                        <img 
+                            src={producto.imagen} 
+                            alt={producto.nombre} 
+                            className="w-full h-auto object-cover"
+                        />
                     </div>
 
                     <div>

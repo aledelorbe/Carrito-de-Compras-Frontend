@@ -10,5 +10,6 @@ export type ProductoType = {
 
 export type CarritoType = {
     producto: ProductoType;
-    cantidad: number
+    cantidad: number;
 }
+
