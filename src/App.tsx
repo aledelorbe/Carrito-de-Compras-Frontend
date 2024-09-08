@@ -14,10 +14,25 @@ function App() {
         console.log(data);
     }, []);
 
+    // Esta funcion se puedo haber definido en ProductDetail pero tendriamos que pasar
+    // via props cart, setcart y al definirla aqui, solo se pasa esta funcion a dicho
+    // componente
+    // Ademas por cada productDetail tendriamos una funcion de estas
     const agregarProducto = (producto: ProductoType) => {
-        console.log(producto)
-    
-        setCarrito(prevCart => [...prevCart, {producto, cantidad: 0}])
+        const posicion = carrito.findIndex(car => car.producto.id === producto.id);
+        
+        if(posicion === -1){
+            setCarrito(prevCart => [...prevCart, {producto, cantidad: 1}])
+        }
+        else{
+            const carritoCopia = [...carrito]
+            carritoCopia[posicion].cantidad += 1 
+            setCarrito(carritoCopia)
+        }
+    }
+
+    const eliminarProducto = (id: ProductoType['id']) => {
+        setCarrito( prevCarrito => prevCarrito.filter(car => car.producto.id != id))
     }
 
     return (
