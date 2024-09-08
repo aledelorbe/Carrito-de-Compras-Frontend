@@ -31,13 +31,46 @@ function App() {
         }
     }
 
+    const aumentarCantidadProducto = (id: ProductoType['id']) => {
+        setCarrito( prevCarrito => prevCarrito.filter(car => car.producto.id != id))
+
+        const posicion = carrito.findIndex(car => car.producto.id === id);
+        const carritoCopia = [...carrito]
+        carritoCopia[posicion].cantidad++
+        setCarrito(carritoCopia)
+    }
+
+    const disminuirCantidadProducto = (id: ProductoType['id']) => {
+        const posicion = carrito.findIndex(car => car.producto.id === id);
+        const carritoCopia = [...carrito]
+        const cantidadActual = carritoCopia[posicion].cantidad
+
+        if(cantidadActual - 1 === 0){
+            setCarrito( prevCarrito => prevCarrito.filter(car => car.producto.id != id))
+        }
+        else{
+            carritoCopia[posicion].cantidad--
+            setCarrito(carritoCopia)
+        }
+    }
+
     const eliminarProducto = (id: ProductoType['id']) => {
         setCarrito( prevCarrito => prevCarrito.filter(car => car.producto.id != id))
     }
 
+    const vaciarCarrito = () => {
+        setCarrito([])
+    }
+
     return (
         <>
-            <Header carrito={carrito} />
+            <Header 
+                carrito={carrito} 
+                aumentarCantidadProducto={aumentarCantidadProducto} 
+                disminuirCantidadProducto={disminuirCantidadProducto} 
+                eliminarProducto={eliminarProducto} 
+                vaciarCarrito={vaciarCarrito}
+            />
 
             <div className="grid grid-cols-3 gap-6 px-10 py-8">
                 {productos.map(producto => (

@@ -24,7 +24,10 @@ export default function ProductDetail({producto, agregarProducto}: ProductDetail
                     <div>
                         <Tippy content={producto.nombre}>
                             <h3 className="font-bold text-center text-3xl text-zinc-800 truncate">
-                                {producto.nombre.slice(0, 15)}...
+                            {producto.nombre.length > 15 
+                                ? `${producto.nombre.slice(0, 15)}...` 
+                                : producto.nombre
+                            }
                             </h3>
                         </Tippy>
                         <p className="text-left px-6 pt-3 text-zinc-600">
