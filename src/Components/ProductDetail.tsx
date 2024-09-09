@@ -7,7 +7,10 @@ type ProductDetailProps = {
     agregarProducto: (producto: ProductoType) => void;
 };
 
-// TODO: Estaria chido unas transiciones para agrandar la imagen un poco, pero...
+// TODO: Estaria chido en un futuro implementar que cuando haya algo en el carrito 
+// se ponga la cantidad de productos encima del carrito
+// Quizas cambiar el hover para mostrar la info del carrito. Estaria mejor mostrarlo
+// al igual como se muestran unos 3 puntitos verticales.
 export default function ProductDetail({producto, agregarProducto}: ProductDetailProps) {
     return (
         <>
@@ -17,7 +20,7 @@ export default function ProductDetail({producto, agregarProducto}: ProductDetail
                         <img 
                             src={producto.imagen} 
                             alt={producto.nombre} 
-                            className="w-full h-auto object-cover"
+                            className="w-80 h-auto object-cover transition-transform duration-255 ease-in-out transform hover:scale-110 hover:rotate-6"
                         />
                     </div>
 
