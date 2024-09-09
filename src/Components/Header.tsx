@@ -21,11 +21,10 @@ export default function Header({
     vaciarCarrito
 }: HeaderProps) {
 
-    
-    const total = carrito.reduce( (sumaTotal, car) => {
+    const total = useMemo( () => carrito.reduce( (sumaTotal, car) => {
         return sumaTotal + car.cantidad * car.producto.precio
-    }, 0)
-    
+    }, 0), [carrito])
+
 
     const hasCarrito = useMemo(() => carrito.length, [carrito])
 
@@ -45,7 +44,7 @@ export default function Header({
                     <MenuItems
                         transition
                         anchor="bottom end"
-                        className="origin-top-right rounded-xl border border-white/5 bg-white/5 text-sm/6 transition duration-100 ease-out [--anchor-gap:var(--spacing-1)] focus:outline-none data-[closed]:scale-95 data-[closed]:opacity-0"
+                        className="border border-slate-400 origin-top-right rounded-xl  bg-white/5 text-sm/6 transition duration-100 ease-out [--anchor-gap:var(--spacing-1)] focus:outline-none data-[closed]:scale-95 data-[closed]:opacity-0"
                     >
                         {!hasCarrito ? ( <p className="text-center font-semibold w-48 bg-zinc-100 rounded-md py-2">El carrito esta vacio </p> 
                                 ) : 

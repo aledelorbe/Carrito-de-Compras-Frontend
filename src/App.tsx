@@ -6,14 +6,17 @@ import { data } from "./Db/data";
 import { AcademicCapIcon, MapPinIcon } from '@heroicons/react/24/solid'
 
 function App() {
-    const currentYear = new Date().getFullYear();
-    const [productos, setProductos] = useState<ProductoType[]>([]);
-    const [carrito, setCarrito] = useState<CarritoType[]>([]);
 
-    useEffect(() => {
-        setProductos(data);
-        console.log(data);
-    }, []);
+    const isLocalStorageEmpty = (): CarritoType[] => {
+        const carritoStorage = localStorage.getItem('carrito')
+        return carritoStorage ? JSON.parse(carritoStorage) : []
+    }
+
+    const currentYear = new Date().getFullYear();
+    const [productos, setProductos] = useState<ProductoType[]>(data);
+    const [carrito, setCarrito] = useState<CarritoType[]>(isLocalStorageEmpty);
+
+    useEffect( () => localStorage.setItem("carrito", JSON.stringify(carrito)), [carrito])
 
     // Esta funcion se puedo haber definido en ProductDetail pero tendriamos que pasar
     // via props cart, setcart y al definirla aqui, solo se pasa esta funcion a dicho

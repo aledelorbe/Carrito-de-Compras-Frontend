@@ -4,5 +4,5 @@
 - Javascript, TypeScript, React
 - Heroicons
 - Tippy 
-- useState, useMemo, customHooks
+- useState, useMemo, useEffect, customHooks
 - HeadlessUI
