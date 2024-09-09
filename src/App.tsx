@@ -1,88 +1,46 @@
-import { useEffect, useState } from "react";
 import Header from "./Components/Header";
 import ProductDetail from "./Components/ProductDetail";
-import { CarritoType, ProductoType } from "./Types";
-import { data } from "./Db/data";
+import { useCarrito } from './hooks/useCarrito';
 import { AcademicCapIcon, MapPinIcon } from '@heroicons/react/24/solid'
 
 function App() {
 
-    const isLocalStorageEmpty = (): CarritoType[] => {
-        const carritoStorage = localStorage.getItem('carrito')
-        return carritoStorage ? JSON.parse(carritoStorage) : []
-    }
-
-    const currentYear = new Date().getFullYear();
-    const [productos, setProductos] = useState<ProductoType[]>(data);
-    const [carrito, setCarrito] = useState<CarritoType[]>(isLocalStorageEmpty);
-
-    useEffect( () => localStorage.setItem("carrito", JSON.stringify(carrito)), [carrito])
-
-    // Esta funcion se puedo haber definido en ProductDetail pero tendriamos que pasar
-    // via props cart, setcart y al definirla aqui, solo se pasa esta funcion a dicho
-    // componente
-    // Ademas por cada productDetail tendriamos una funcion de estas
-    const agregarProducto = (producto: ProductoType) => {
-        const posicion = carrito.findIndex(car => car.producto.id === producto.id);
-        
-        if(posicion === -1){
-            setCarrito(prevCart => [...prevCart, {producto, cantidad: 1}])
-        }
-        else{
-            const carritoCopia = [...carrito]
-            carritoCopia[posicion].cantidad += 1 
-            setCarrito(carritoCopia)
-        }
-    }
-
-    const aumentarCantidadProducto = (id: ProductoType['id']) => {
-        setCarrito( prevCarrito => prevCarrito.filter(car => car.producto.id != id))
-
-        const posicion = carrito.findIndex(car => car.producto.id === id);
-        const carritoCopia = [...carrito]
-        carritoCopia[posicion].cantidad++
-        setCarrito(carritoCopia)
-    }
-
-    const disminuirCantidadProducto = (id: ProductoType['id']) => {
-        const posicion = carrito.findIndex(car => car.producto.id === id);
-        const carritoCopia = [...carrito]
-        const cantidadActual = carritoCopia[posicion].cantidad
-
-        if(cantidadActual - 1 === 0){
-            setCarrito( prevCarrito => prevCarrito.filter(car => car.producto.id != id))
-        }
-        else{
-            carritoCopia[posicion].cantidad--
-            setCarrito(carritoCopia)
-        }
-    }
-
-    const eliminarProducto = (id: ProductoType['id']) => {
-        setCarrito( prevCarrito => prevCarrito.filter(car => car.producto.id != id))
-    }
-
-    const vaciarCarrito = () => {
-        setCarrito([])
-    }
+    // todo: agregar la cantidad total de productos del carrito encima del carrito
+    
+    const {currentYear,
+            productos,
+            carrito,
+            agregarProducto,
+            aumentarCantidadProducto,
+            disminuirCantidadProducto,
+            eliminarProducto,
+            vaciarCarrito,
+            total, 
+            hasCarrito} = useCarrito()
 
     return (
         <>
 
+            {/* Contenido del header */}
             <Header 
                 carrito={carrito} 
                 aumentarCantidadProducto={aumentarCantidadProducto} 
                 disminuirCantidadProducto={disminuirCantidadProducto} 
                 eliminarProducto={eliminarProducto} 
                 vaciarCarrito={vaciarCarrito}
+                total={total} 
+                hasCarrito={hasCarrito}
             />
 
+            {/* Para imprimir las cartas las cuales cada una de ellas contien
+            la informacion de cada producto */}
             <div className="grid grid-cols-3 gap-6 px-10 py-8">
                 {productos.map(producto => (
                     <ProductDetail key={producto.id} producto={producto} agregarProducto={agregarProducto}/>
                 ))}
             </div>
 
+            {/* Contenido del footer */}
             <footer className="pt-6 bg-violet-900 pb-4">
                 <h2 className="text-center font-medium text-xl">Derechos Reservados por Alejandro Granados &copy; {currentYear} </h2>
                 

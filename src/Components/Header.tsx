@@ -1,7 +1,6 @@
 import { ShoppingCartIcon, XCircleIcon } from '@heroicons/react/24/solid'
 import type { CarritoType, ProductoType } from '../Types'
 import { Menu, MenuButton, MenuItems } from '@headlessui/react'
-import { useMemo } from 'react';
 import Tippy from '@tippyjs/react';
 import 'tippy.js/dist/tippy.css';
 
@@ -11,6 +10,8 @@ type HeaderProps = {
     disminuirCantidadProducto: (id: ProductoType['id']) => void;
     eliminarProducto: (id: ProductoType['id']) => void;
     vaciarCarrito: () => void;
+    total: number;
+    hasCarrito: number;
 }
 
 export default function Header({
@@ -18,29 +19,24 @@ export default function Header({
     aumentarCantidadProducto, 
     disminuirCantidadProducto, 
     eliminarProducto,
-    vaciarCarrito
+    vaciarCarrito,
+    total, 
+    hasCarrito
 }: HeaderProps) {
-
-    const total = useMemo( () => carrito.reduce( (sumaTotal, car) => {
-        return sumaTotal + car.cantidad * car.producto.precio
-    }, 0), [carrito])
-
-
-    const hasCarrito = useMemo(() => carrito.length, [carrito])
-
-    // todo: agregar la cantidad total de productos del carrito encima del carrito
 
     return (
         <>
             <header className="bg-violet-900 p-4 flex justify-between items-center px-16 py-10">
                 <h1 className="text-white text-4xl font-bold">Carrito de Compras</h1>
 
-                <Menu __demoMode>
+                {/* Se quito el demoMode para que por default el dropdwon este cerrado */}
+                <Menu>
                     <MenuButton className="inline-flex items-center gap-2 rounded-md  py-1.5 px-3 text-sm/6 font-semibold text-white focus:outline-none data-[focus]:outline-1">
                         <ShoppingCartIcon className="size-14 text-yellow-500 " />
                         
                     </MenuButton>
 
+                    {/* Contenido que se desplegara del dropdwon */}
                     <MenuItems
                         transition
                         anchor="bottom end"
