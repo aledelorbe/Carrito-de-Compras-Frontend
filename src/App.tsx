@@ -6,29 +6,29 @@ import { AcademicCapIcon, MapPinIcon } from '@heroicons/react/24/solid'
 function App() {
 
     // todo: agregar la cantidad total de productos del carrito encima del carrito
-    
-    const {currentYear,
-            productos,
-            carrito,
-            agregarProducto,
-            aumentarCantidadProducto,
-            disminuirCantidadProducto,
-            eliminarProducto,
-            vaciarCarrito,
-            total, 
-            hasCarrito} = useCarrito()
+
+    const { currentYear,
+        productos,
+        carrito,
+        agregarProducto,
+        aumentarCantidadProducto,
+        disminuirCantidadProducto,
+        eliminarProducto,
+        vaciarCarrito,
+        total,
+        hasCarrito } = useCarrito()
 
     return (
         <>
 
             {/* Contenido del header */}
-            <Header 
-                carrito={carrito} 
-                aumentarCantidadProducto={aumentarCantidadProducto} 
-                disminuirCantidadProducto={disminuirCantidadProducto} 
-                eliminarProducto={eliminarProducto} 
+            <Header
+                carrito={carrito}
+                aumentarCantidadProducto={aumentarCantidadProducto}
+                disminuirCantidadProducto={disminuirCantidadProducto}
+                eliminarProducto={eliminarProducto}
                 vaciarCarrito={vaciarCarrito}
-                total={total} 
+                total={total}
                 hasCarrito={hasCarrito}
             />
 
@@ -36,14 +36,14 @@ function App() {
             la informacion de cada producto */}
             <div className="grid grid-cols-3 gap-6 px-10 py-8">
                 {productos.map(producto => (
-                    <ProductDetail key={producto.id} producto={producto} agregarProducto={agregarProducto}/>
+                    <ProductDetail key={producto.id} producto={producto} agregarProducto={agregarProducto} />
                 ))}
             </div>
 
             {/* Contenido del footer */}
             <footer className="pt-6 bg-violet-900 pb-4">
                 <h2 className="text-center font-medium text-xl">Derechos Reservados por Alejandro Granados &copy; {currentYear} </h2>
-                
+
                 <div className="flex justify-around mt-3">
                     <div>
                         <h3 className="font-medium text-xl my-2 text-left">Contactame</h3>
@@ -55,7 +55,7 @@ function App() {
                                     </svg> {'  '}
                                     <span className="font-semibold">aledelorbe</span>
                                 </a>
-                                
+
                             </li>
                             <li className="mb-2">
                                 <svg className="inline" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="40" height="40" viewBox="0 0 48 48">
@@ -76,30 +76,30 @@ function App() {
                         <div>
                             <h3 className="font-medium text-xl my-2 text-left"> Acerca de mi </h3>
                             <ul >
-                                <li> 
-                                    <AcademicCapIcon className="size-7 inline"/> {' '}
+                                <li>
+                                    <AcademicCapIcon className="size-7 inline" /> {' '}
                                     <span className="font-semibold">
-                                        Ingeniero en Telemática 
-                                    </span> 
+                                        Ingeniero en Telemática
+                                    </span>
                                 </li>
-                                <li className="mt-4"> 
-                                    <MapPinIcon className="size-7 inline"/> {' '}
+                                <li className="mt-4">
+                                    <MapPinIcon className="size-7 inline" /> {' '}
                                     <span className="font-semibold">
-                                        Ixtapaluca, Estado de México 
-                                    </span> 
+                                        Ixtapaluca, Estado de México
+                                    </span>
                                 </li>
                             </ul>
                         </div>
                     </div>
-                    
+
                 </div>
-                
+
             </footer>
 
-            
-     
+
+
         </>
-  );
+    );
 }
 
 export default App;
