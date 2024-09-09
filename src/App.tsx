@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import Header from "./Components/Header";
 import ProductDetail from "./Components/ProductDetail";
-import CarritoView from "./Components/CarritoView";
 import { CarritoType, ProductoType } from "./Types";
 import { data } from "./Db/data";
 import { AcademicCapIcon, MapPinIcon } from '@heroicons/react/24/solid'
@@ -66,7 +65,6 @@ function App() {
 
     return (
         <>
-            <CarritoView />
 
             <Header 
                 carrito={carrito} 
