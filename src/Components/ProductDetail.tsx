@@ -1,43 +1,42 @@
 import type { ProductoType } from "../Types";
 import Tippy from '@tippyjs/react';
+import { Dispatch } from "react";
 import 'tippy.js/dist/tippy.css';
+import { CarritoActions } from "../Reducers/carrito-reducer";
 
 type ProductDetailProps = {
-    producto: ProductoType;
-    agregarProducto: (producto: ProductoType) => void;
+    product: ProductoType;
+    dispatch: Dispatch<CarritoActions>
 };
 
-// TODO: Estaria chido en un futuro implementar que cuando haya algo en el carrito 
-// se ponga la cantidad de productos encima del carrito
-// Quizas cambiar el hover para mostrar la info del carrito. Estaria mejor mostrarlo
-// al igual como se muestran unos 3 puntitos verticales.
-export default function ProductDetail({producto, agregarProducto}: ProductDetailProps) {
+
+export default function ProductDetail({product, dispatch}: ProductDetailProps) {
     return (
         <>
             <div className="bg-zinc-100 text-white p-4 text-center shadow-lg rounded-lg">
                 <div className="flex ">
                     <div>
                         <img 
-                            src={producto.imagen} 
-                            alt={producto.nombre} 
+                            src={product.imagen} 
+                            alt={product.nombre} 
                             className="w-80 h-auto object-cover transition-transform duration-255 ease-in-out transform hover:scale-110 hover:rotate-6"
                         />
                     </div>
 
                     <div>
-                        <Tippy content={producto.nombre}>
+                        <Tippy content={product.nombre}>
                             <h3 className="font-bold text-center text-3xl text-zinc-800 truncate">
-                            {producto.nombre.length > 15 
-                                ? `${producto.nombre.slice(0, 15)}...` 
-                                : producto.nombre
+                            {product.nombre.length > 15 
+                                ? `${product.nombre.slice(0, 15)}...` 
+                                : product.nombre
                             }
                             </h3>
                         </Tippy>
                         <p className="text-left px-6 pt-3 text-zinc-600">
-                            {producto.descripcion}
+                            {product.descripcion}
                         </p>
                         <h4 className="text-left font-bold text-2xl px-6 pt-3 text-yellow-500">
-                            ${producto.precio}
+                            ${product.precio}
                         </h4>
                     </div>
                 </div>
@@ -45,7 +44,7 @@ export default function ProductDetail({producto, agregarProducto}: ProductDetail
                 <div className="py-4 w-full flex justify-center">
                     <button
                         className="text-white rounded-md bg-violet-600 w-44 h-8 hover:bg-violet-900"
-                        onClick={() => agregarProducto(producto)}
+                        onClick={() => dispatch({type: 'addProduct', payload: {product}})}
                     >
                         Agregar al carrito
                     </button>

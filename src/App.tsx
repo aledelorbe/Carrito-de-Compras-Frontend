@@ -1,46 +1,39 @@
 import Header from "./Components/Header";
 import ProductDetail from "./Components/ProductDetail";
-import { useCarrito } from './hooks/useCarrito';
+// import { useCarrito } from './hooks/useCarrito';
 import { AcademicCapIcon, MapPinIcon } from '@heroicons/react/24/solid'
 import { PhoneIcon } from '@heroicons/react/24/outline'
+import { useEffect, useReducer } from "react";
+import { carritoReducer, initialState } from './Reducers/carrito-reducer'
 
 function App() {
 
-    // todo: agregar la cantidad total de productos del carrito encima del carrito
+    const [state, dispatch] = useReducer(carritoReducer, initialState)
 
-    const { currentYear,
-        productos,
-        carrito,
-        agregarProducto,
-        aumentarCantidadProducto,
-        disminuirCantidadProducto,
-        eliminarProducto,
-        vaciarCarrito,
-        total,
-        hasCarrito,
-        quantityProducts
-    } = useCarrito()
+    const currentYear = new Date().getFullYear(); // Para imprimir el anio en el footer
+
+    // Para setear datos en el local storage cada que hay un cambio en el
+    // arregloState
+    useEffect( () => localStorage.setItem("carrito", JSON.stringify(state.carrito)), [state.carrito])
 
     return (
         <>
 
             {/* Contenido del header */}
             <Header
-                carrito={carrito}
-                aumentarCantidadProducto={aumentarCantidadProducto}
-                disminuirCantidadProducto={disminuirCantidadProducto}
-                eliminarProducto={eliminarProducto}
-                vaciarCarrito={vaciarCarrito}
-                total={total}
-                hasCarrito={hasCarrito}
-                quantityProducts={quantityProducts}
+                carrito={state.carrito}
+                dispatch={dispatch}
             />
 
             {/* Para imprimir las cartas las cuales cada una de ellas contien
             la informacion de cada producto */}
             <div className="grid grid-cols-3 gap-6 px-10 py-8">
-                {productos.map(producto => (
-                    <ProductDetail key={producto.id} producto={producto} agregarProducto={agregarProducto} />
+                {state.products.map(product => (
+                    <ProductDetail 
+                        key={product.id} 
+                        product={product} 
+                        dispatch={dispatch} 
+                    />
                 ))}
             </div>
 

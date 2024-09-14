@@ -1,30 +1,33 @@
 import { ShoppingCartIcon, XCircleIcon } from '@heroicons/react/24/solid'
-import type { CarritoType, ProductoType } from '../Types'
+import type { CarritoType } from '../Types'
 import { Menu, MenuButton, MenuItems } from '@headlessui/react'
 import Tippy from '@tippyjs/react';
 import 'tippy.js/dist/tippy.css';
+import { Dispatch, useMemo } from 'react';
+import { CarritoActions } from '../Reducers/carrito-reducer';
 
 type HeaderProps = {
-    carrito: CarritoType[]
-    aumentarCantidadProducto: (id: ProductoType['id']) => void
-    disminuirCantidadProducto: (id: ProductoType['id']) => void
-    eliminarProducto: (id: ProductoType['id']) => void
-    vaciarCarrito: () => void
-    total: number
-    hasCarrito: number
-    quantityProducts: number
+    carrito: CarritoType[],
+    dispatch: Dispatch<CarritoActions>
 }
 
 export default function Header({
     carrito,
-    aumentarCantidadProducto,
-    disminuirCantidadProducto,
-    eliminarProducto,
-    vaciarCarrito,
-    total,
-    hasCarrito,
-    quantityProducts
+    dispatch
 }: HeaderProps) {
+
+    // Para calcular la cantidad total de dinero que hay en el carrito de compras
+    const total = useMemo( () => carrito.reduce( (sumaTotal, car) => {
+        return sumaTotal + car.cantidad * car.producto.precio
+    }, 0), [carrito])
+
+    // Para saber si el carrito de compras esta vacio o no
+    const hasCarrito = useMemo(() => carrito.length, [carrito])
+
+    // Para saber la cantiad total de productos en el carrito
+    const quantityProducts = useMemo(() => carrito.reduce( (sumaTotal, car) => {
+        return sumaTotal + car.cantidad
+    }, 0), [carrito])
 
     return (
         <>
@@ -93,7 +96,7 @@ export default function Header({
                                                             <button
                                                                 type="button"
                                                                 className="table-cell align-middle text-center bg-violet-900 text-white rounded-md px-1 font-bold"
-                                                                onClick={() => disminuirCantidadProducto(car.producto.id)}
+                                                                onClick={() => dispatch({type: 'decreaseQuantity', payload: {id: car.producto.id}})}
                                                             >
                                                                 -
                                                             </button>
@@ -103,7 +106,7 @@ export default function Header({
                                                             <button
                                                                 type="button"
                                                                 className="table-cell align-middle text-center bg-violet-900 text-white rounded-md px-1 font-bold"
-                                                                onClick={() => aumentarCantidadProducto(car.producto.id)}
+                                                                onClick={() => dispatch({type: 'increseQuantity', payload: {id: car.producto.id}})}
                                                             >
                                                                 +
                                                             </button>
@@ -112,7 +115,7 @@ export default function Header({
                                                             <button
                                                                 className="btn btn-danger"
                                                                 type="button"
-                                                                onClick={() => eliminarProducto(car.producto.id)}
+                                                                onClick={() => dispatch({type: 'deleteProduct', payload: {id: car.producto.id}})}
                                                             >
                                                                 <XCircleIcon className="size-10 text-red-500 ">
 
@@ -132,7 +135,7 @@ export default function Header({
                                         <div className='flex justify-center'>
                                             <button
                                                 className="btn bg-violet-900 text-white rounded-md w-40 mt-3 p-2"
-                                                onClick={() => vaciarCarrito()}
+                                                onClick={() => dispatch({type: 'vaciarCarrito'})}
                                             >
                                                 Vaciar Carrito
                                             </button>
