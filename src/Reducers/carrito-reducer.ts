@@ -13,8 +13,14 @@ export type CarritoState = {
     products: ProductoType[]
 }
 
+// Para recuperar datos del local storage si es que hay
+const isLocalStorageEmpty = (): CarritoType[] => {
+    const carritoStorage = localStorage.getItem('carrito')
+    return carritoStorage ? JSON.parse(carritoStorage) : []
+}
+
 export const initialState: CarritoState = {
-    carrito: [],
+    carrito: isLocalStorageEmpty(),
     products: data
 }
 
