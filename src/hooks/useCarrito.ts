@@ -77,6 +77,11 @@ export const useCarrito = () => {
     // Para saber si el carrito de compras esta vacio o no
     const hasCarrito = useMemo(() => carrito.length, [carrito])
 
+    // Para saber la cantiad total de productos en el carrito
+    const quantityProducts = useMemo(() => carrito.reduce( (sumaTotal, car) => {
+        return sumaTotal + car.cantidad
+    }, 0), [carrito])
+
     return {
         currentYear,
         productos,
@@ -87,6 +92,7 @@ export const useCarrito = () => {
         eliminarProducto,
         vaciarCarrito,
         total, 
-        hasCarrito
+        hasCarrito,
+        quantityProducts
     }
 } 

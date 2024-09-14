@@ -2,6 +2,7 @@ import Header from "./Components/Header";
 import ProductDetail from "./Components/ProductDetail";
 import { useCarrito } from './hooks/useCarrito';
 import { AcademicCapIcon, MapPinIcon } from '@heroicons/react/24/solid'
+import { PhoneIcon } from '@heroicons/react/24/outline'
 
 function App() {
 
@@ -16,7 +17,9 @@ function App() {
         eliminarProducto,
         vaciarCarrito,
         total,
-        hasCarrito } = useCarrito()
+        hasCarrito,
+        quantityProducts
+    } = useCarrito()
 
     return (
         <>
@@ -30,6 +33,7 @@ function App() {
                 vaciarCarrito={vaciarCarrito}
                 total={total}
                 hasCarrito={hasCarrito}
+                quantityProducts={quantityProducts}
             />
 
             {/* Para imprimir las cartas las cuales cada una de ellas contien
@@ -86,6 +90,12 @@ function App() {
                                     <MapPinIcon className="size-7 inline" /> {' '}
                                     <span className="font-semibold">
                                         Ixtapaluca, Estado de México
+                                    </span>
+                                </li>
+                                <li className="mt-4 pl-1">
+                                    <PhoneIcon className="size-6 inline" /> {' '}
+                                    <span className="font-semibold">
+                                        +52 5538977026
                                     </span>
                                 </li>
                             </ul>
