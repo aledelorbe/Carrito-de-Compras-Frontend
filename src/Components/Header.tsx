@@ -1,20 +1,15 @@
-import { ShoppingCartIcon, XCircleIcon } from '@heroicons/react/24/solid'
-import type { CarritoType } from '../Types'
-import { Menu, MenuButton, MenuItems } from '@headlessui/react'
+import { ShoppingCartIcon, XCircleIcon } from '@heroicons/react/24/solid';
+import { Menu, MenuButton, MenuItems } from '@headlessui/react';
 import Tippy from '@tippyjs/react';
 import 'tippy.js/dist/tippy.css';
-import { Dispatch, useMemo } from 'react';
-import { CarritoActions } from '../Reducers/carrito-reducer';
+import { useMemo } from 'react';
+import { useCarrito } from '../Hooks/useCarrito';
 
-type HeaderProps = {
-    carrito: CarritoType[],
-    dispatch: Dispatch<CarritoActions>
-}
 
-export default function Header({
-    carrito,
-    dispatch
-}: HeaderProps) {
+export default function Header() {
+
+    const { state, dispatch } = useCarrito()
+    const { carrito } = state
 
     // Para calcular la cantidad total de dinero que hay en el carrito de compras
     const total = useMemo( () => carrito.reduce( (sumaTotal, car) => {
@@ -134,7 +129,7 @@ export default function Header({
                                         </p>
                                         <div className='flex justify-center'>
                                             <button
-                                                className="btn bg-violet-900 text-white rounded-md w-40 mt-3 p-2"
+                                                className="btn bg-violet-900 hover:bg-violet-950 text-white rounded-md w-40 mt-3 p-2"
                                                 onClick={() => dispatch({type: 'vaciarCarrito'})}
                                             >
                                                 Vaciar Carrito

@@ -1,7 +1,7 @@
 import { useContext } from 'react'
 import { CarritoContext } from '../Context/carritoContext'
 
-export const useNombreVariableReducer = () => {
+export const useCarrito = () => {
    const context = useContext(CarritoContext)
    return context
 }

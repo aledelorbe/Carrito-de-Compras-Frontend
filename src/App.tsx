@@ -1,14 +1,13 @@
 import Header from "./Components/Header";
 import ProductDetail from "./Components/ProductDetail";
-// import { useCarrito } from './hooks/useCarrito';
-import { AcademicCapIcon, MapPinIcon } from '@heroicons/react/24/solid'
-import { PhoneIcon } from '@heroicons/react/24/outline'
-import { useEffect, useReducer } from "react";
-import { carritoReducer, initialState } from './Reducers/carrito-reducer'
+import { AcademicCapIcon, MapPinIcon } from '@heroicons/react/24/solid';
+import { PhoneIcon } from '@heroicons/react/24/outline';
+import { useEffect } from "react";
+import { useCarrito } from "./Hooks/useCarrito";
 
 function App() {
 
-    const [state, dispatch] = useReducer(carritoReducer, initialState)
+    const { state, dispatch } = useCarrito()
 
     const currentYear = new Date().getFullYear(); // Para imprimir el anio en el footer
 
@@ -18,12 +17,8 @@ function App() {
 
     return (
         <>
-
-            {/* Contenido del header */}
-            <Header
-                carrito={state.carrito}
-                dispatch={dispatch}
-            />
+            {/* CONTENIDO DEL HEADER */}
+            <Header />
 
             {/* Para imprimir las cartas las cuales cada una de ellas contien
             la informacion de cada producto */}
@@ -37,7 +32,7 @@ function App() {
                 ))}
             </div>
 
-            {/* Contenido del footer */}
+            {/* CONTENIDO DEL FOOTER */}
             <footer className="pt-6 bg-violet-900 pb-4">
                 <h2 className="text-center font-medium text-xl">Derechos Reservados por Alejandro Granados &copy; {currentYear} </h2>
 
