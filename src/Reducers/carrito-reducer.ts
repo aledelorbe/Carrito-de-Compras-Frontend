@@ -1,5 +1,5 @@
-import { CarritoType, ProductoType } from "../Types"
-import { data } from '../Db/data'
+import { CarritoType, ProductoType } from "../Types";
+import { data } from '../Db/data';
 
 export type CarritoActions = 
     { type: 'addProduct', payload: { product: ProductoType } } |
