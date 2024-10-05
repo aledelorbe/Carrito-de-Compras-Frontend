@@ -26,7 +26,7 @@ export default function Header() {
 
     return (
         <>
-            <header className="bg-blue-900 p-4 flex justify-between items-center px-16 py-10">
+            <header className="bg-blue-900 p-4 flex justify-between items-center md:px-16 py-10">
                 <h1 className="text-white text-4xl font-bold">Carrito de Compras</h1>
 
                 {/* Se quito el demoMode para que por default el dropdwon este cerrado */}
@@ -123,13 +123,13 @@ export default function Header() {
                                         </table>
 
                                         <p
-                                            className="text-end font-bold mt-3 bg-white"
+                                            className="text-end font-bold mt-3"
                                         >
                                             Total pagar: {' '} <span className="fw-bold">${total}</span>
                                         </p>
                                         <div className='flex justify-center'>
                                             <button
-                                                className="btn bg-blue-900 hover:bg-blue-950 text-white rounded-md w-40 mt-3 p-2"
+                                                className="btn bg-blue-900 hover:bg-blue-950 text-white rounded-md w-40 m-3 p-2"
                                                 onClick={() => dispatch({type: 'vaciarCarrito'})}
                                             >
                                                 Vaciar Carrito
