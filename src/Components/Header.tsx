@@ -26,7 +26,7 @@ export default function Header() {
 
     return (
         <>
-            <header className="bg-violet-900 p-4 flex justify-between items-center px-16 py-10">
+            <header className="bg-blue-900 p-4 flex justify-between items-center px-16 py-10">
                 <h1 className="text-white text-4xl font-bold">Carrito de Compras</h1>
 
                 {/* Se quito el demoMode para que por default el dropdwon este cerrado */}
@@ -90,7 +90,7 @@ export default function Header() {
                                                         <td className="text-center">
                                                             <button
                                                                 type="button"
-                                                                className="table-cell align-middle text-center bg-violet-900 text-white rounded-md px-1 font-bold"
+                                                                className="table-cell align-middle text-center bg-blue-900 text-white rounded-md px-1 font-bold"
                                                                 onClick={() => dispatch({type: 'decreaseQuantity', payload: {id: car.producto.id}})}
                                                             >
                                                                 -
@@ -100,7 +100,7 @@ export default function Header() {
                                                             </span>
                                                             <button
                                                                 type="button"
-                                                                className="table-cell align-middle text-center bg-violet-900 text-white rounded-md px-1 font-bold"
+                                                                className="table-cell align-middle text-center bg-blue-900 text-white rounded-md px-1 font-bold"
                                                                 onClick={() => dispatch({type: 'increseQuantity', payload: {id: car.producto.id}})}
                                                             >
                                                                 +
@@ -129,7 +129,7 @@ export default function Header() {
                                         </p>
                                         <div className='flex justify-center'>
                                             <button
-                                                className="btn bg-violet-900 hover:bg-violet-950 text-white rounded-md w-40 mt-3 p-2"
+                                                className="btn bg-blue-900 hover:bg-blue-950 text-white rounded-md w-40 mt-3 p-2"
                                                 onClick={() => dispatch({type: 'vaciarCarrito'})}
                                             >
                                                 Vaciar Carrito

@@ -33,7 +33,7 @@ function App() {
             </div>
 
             {/* CONTENIDO DEL FOOTER */}
-            <footer className="pt-6 bg-violet-900 pb-4">
+            <footer className="pt-6 bg-blue-900 pb-4 text-white">
                 <h2 className="text-center font-medium text-xl">Derechos Reservados por Alejandro Granados &copy; {currentYear} </h2>
 
                 <div className="flex justify-around mt-3">
@@ -89,15 +89,10 @@ function App() {
                             </ul>
                         </div>
                     </div>
-
                 </div>
-
             </footer>
-
-
-
         </>
-    );
+    )
 }
 
 export default App;

@@ -43,7 +43,7 @@ export default function ProductDetail({product, dispatch}: ProductDetailProps) {
 
                 <div className="py-4 w-full flex justify-center">
                     <button
-                        className="text-white rounded-md w-44 h-8 bg-violet-900 hover:bg-violet-950"
+                        className="text-white rounded-md w-44 h-8 bg-blue-900 hover:bg-blue-950"
                         onClick={() => dispatch({type: 'addProduct', payload: {product}})}
                     >
                         Agregar al carrito
