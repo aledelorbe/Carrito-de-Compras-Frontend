@@ -22,7 +22,7 @@ function App() {
 
             {/* Para imprimir las cartas las cuales cada una de ellas contien
             la informacion de cada producto */}
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 px-10 py-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 bg-slate-200 gap-6 px-10 py-8">
                 {state.products.map(product => (
                     <ProductDetail 
                         key={product.id} 

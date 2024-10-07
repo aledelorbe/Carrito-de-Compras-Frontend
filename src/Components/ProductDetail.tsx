@@ -13,7 +13,7 @@ type ProductDetailProps = {
 export default function ProductDetail({product, dispatch}: ProductDetailProps) {
     return (
         <>
-            <div className="bg-zinc-100 text-white p-4 text-center shadow-lg rounded-lg">
+            <div className="bg-white border border-gray-200 text-white p-4 text-center shadow-lg rounded-lg">
                 <div className="flex ">
                     <div>
                         <img 

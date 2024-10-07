@@ -48,7 +48,7 @@ export default function Header() {
                         anchor="bottom end"
                         className="border border-slate-400 origin-top-right rounded-xl  bg-white/5 text-sm/6 transition duration-100 ease-out [--anchor-gap:var(--spacing-1)] focus:outline-none data-[closed]:scale-95 data-[closed]:opacity-0"
                     >
-                        {!hasCarrito ? (<p className="text-center font-semibold w-48 bg-zinc-100 rounded-md py-2">El carrito esta vacio </p>
+                        {!hasCarrito ? (<p className="text-center font-semibold w-48 bg-white rounded-md py-2">El carrito esta vacio </p>
                         ) :
                             (
                                 <>
