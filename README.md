@@ -14,8 +14,6 @@ Este es un proyecto de carrito de compras desarrollado con **React**, **TypeScri
 
 ## Funcionalidades
 
-El proyecto cuenta con las siguientes funcionalidades:
-
 - Agregar productos al carrito.
 - Modificar la cantidad de productos en el carrito.
 - Eliminar productos individualmente del carrito.
@@ -52,8 +50,6 @@ This is a shopping cart project developed with **React**, **TypeScript**, and **
 - **Tippy.js**: To display tooltips with additional information.
 
 ## Features
-
-The project includes the following features:
 
 - Add products to the cart.
 - Modify the quantity of products in the cart.
